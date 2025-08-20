@@ -2,7 +2,7 @@ import { Post } from "@/types/content";
 import { posts } from "../mock/data";
 
 export async function listPosts(params?: { q?: string; tag?: string;  }) {
-  let data = [...posts].sort(
+  let data = [...posts].sort( //shallow copyしてからソートする
     (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt)
   );
   if (params?.q) {
